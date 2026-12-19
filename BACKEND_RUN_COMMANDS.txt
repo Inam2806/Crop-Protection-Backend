@@ -1,0 +1,100 @@
+CROP PROTECTION BACKEND - TERMINAL COMMANDS (macOS)
+==================================================
+Run each section separately. Do not run every section every time.
+
+1. FIRST-TIME SETUP / AFTER DELETING THE VIRTUAL ENVIRONMENT
+---------------------------------------------------------
+cd "$HOME/Downloads/Crop Protection/Complete/backend"
+
+# If an old virtual environment is active, deactivate it.
+if command -v deactivate >/dev/null 2>&1; then deactivate; fi
+
+python3 --version
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+# YOLO-World also needs CLIP. Install the revision observed in the successful startup log.
+python -m pip install "git+https://github.com/ultralytics/CLIP.git@7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40"
+
+# Confirm the required libraries and original model files exist.
+python -c 'import cv2, torch, ultralytics, fastapi; print("Backend dependencies OK")'
+ls -lh yolo26n.pt yolov8s-worldv2.pt
+
+python server.py
+
+First startup may download additional CLIP model weights (~338 MB).
+Internet access is required for installation and any missing model downloads.
+Your recorded startup succeeded with Python 3.15.2. Use the same working
+Python version if possible. The commands do not pin all dependency versions.
+
+2. NORMAL STARTUP (EVERY TIME AFTER INSTALLATION)
+------------------------------------------------
+cd "$HOME/Downloads/Crop Protection/Complete/backend"
+source venv/bin/activate
+python server.py
+
+Alternative without activating the environment:
+./venv/bin/python server.py
+
+Open in browser:
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/health
+
+From a second terminal, check the server:
+curl http://127.0.0.1:8000/health
+
+Stop the server: Ctrl+C
+Exit virtual environment: deactivate
+
+3. FIX 'python: command not found' OR 'No module named cv2'
+----------------------------------------------------------
+cd "$HOME/Downloads/Crop Protection/Complete/backend"
+if command -v deactivate >/dev/null 2>&1; then deactivate; fi
+source venv/bin/activate
+which python
+python -m pip install -r requirements.txt
+python server.py
+
+If venv does not exist or its Python executable is broken, move the broken
+venv to a uniquely named backup location outside the project, then repeat
+section 1. Do not activate the old broken yolo_env.
+
+4. OPTIONAL: RUN FRONTEND IN A SEPARATE TERMINAL
+-----------------------------------------------
+Open the actual frontend folder in Terminal (the folder with package.json).
+For the first run after downloading the frontend:
+npm ci
+npm start
+
+For subsequent runs:
+npm start
+
+Open http://localhost:3000. Keep the backend running in its own terminal.
+If http-proxy-middleware is missing, run:
+npm install --save-dev http-proxy-middleware@2
+
+5. KEEP THESE FILES
+-------------------
+server.py and all other Python source files
+requirements.txt and requirements-test.txt
+.env (private; never upload to GitHub)
+yolo26n.pt and yolov8s-worldv2.pt
+venv/ (the working environment; can be recreated with section 1)
+results/, evaluation/, data/, static/, tests/, configuration JSON files
+README.md, BACKEND_STORAGE_AND_RESTORE.md, .gitignore
+
+The dataset/ folder is NOT needed for normal inference. It is needed for
+fresh research evaluation. Keep a verified backup before deleting it.
+Do not remove custom weights/ before confirming they are not used.
+
+6. OPTIONAL: SAVE THIS GUIDE TO GITHUB
+-------------------------------------
+Place this text file in your existing backend folder first.
+git add BACKEND_RUN_COMMANDS.txt
+git commit -m "Document backend setup and startup commands"
+git push origin master
+
+Your existing repository is already initialized and pushed; do not repeat
+ git init or git remote add origin.
