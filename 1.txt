@@ -1,0 +1,2 @@
+python3 evaluation/run_detection.py --annotations results/test_coco.json --images dataset/test/images --output results/predictions.json
+python3 evaluation/score_detection.py --annotations results/test_coco.json --predictions results/predictions.json --output results/detection_metrics.json

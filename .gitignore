@@ -1,0 +1,68 @@
+# Python environments and caches
+venv/
+yolo_env/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/farm_location.json
+/farm_crop.json
+/class_mapping.json
+
+# Private farmer records (keep documentation only)
+/data/*
+!/data/README.md
+!/data/.gitkeep
+
+# Captured images (directory is created at startup)
+/static/detections/*
+!/static/detections/.gitkeep
+
+# Datasets, model binaries and training artifacts
+/dataset/
+/datasets/
+/weights/
+/runs/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.engine
+*.tflite
+*.ckpt
+
+# Generated research outputs; explicitly retain reviewed summaries
+/results/*
+!/results/.gitkeep
+!/results/README.md
+!/results/detection_metrics.json
+!/results/union_diagnostic.json
+!/results/class-map.json
+
+# Backups, logs and OS/editor files
+*.zip
+*.tar
+*.tar.gz
+*.log
+*.tmp
+.DS_Store
+__MACOSX/
+._*
+Thumbs.db
+.vscode/
+.idea/
